@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>강남맛집 | 우리 가게 무료 4일 홍보 신청</title>
+<meta name="description" content="사장님 가게를 강남맛집이 4일 동안 무료로 홍보해 드립니다. 식당, 카페, 술집은 물론 다른 업종도 신청 가능해요.">
+<meta property="og:title" content="우리 가게, 4일 동안 무료로 알려드려요 | 강남맛집">
+<meta property="og:description" content="비용 0원. 신청서 1분이면 끝. 식당 외 업종도 가능합니다.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?fm=jpg&q=70&w=1200&h=630&fit=crop">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#16110e">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --ink:#16110e; --ink-2:#2a221d; --cream:#fbf6ef; --paper:#fffdf9;
+    --accent:#ff5a1f; --accent-2:#ff8a3d; --muted:#7d716a; --line:#eadfd3;
+    --ok:#1f9d55; --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  img{display:block;max-width:100%;color:transparent}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--accent);margin-bottom:10px}
+  h2{font-size:clamp(26px,5vw,38px);line-height:1.3;font-weight:800;letter-spacing:-.02em}
+  .lead{color:var(--muted);font-size:17px;margin-top:12px}
+  section{padding:84px 0}
+
+  /* NAV */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:30;transition:background .25s,box-shadow .25s}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:900;font-size:19px;letter-spacing:-.03em;color:#fff;text-decoration:none}
+  .logo b{color:var(--accent)}
+  .nav .btn-sm{background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px}
+  .nav.solid{background:rgba(22,17,14,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+
+  /* HERO */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;padding:120px 0 72px;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background:#2a221d center/cover no-repeat;transform:scale(1.04);animation:zoom 18s ease-out forwards}
+  @keyframes zoom{to{transform:scale(1)}}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,17,14,.35) 0%,rgba(22,17,14,.55) 45%,rgba(22,17,14,.95) 100%)}
+  .hero .wrap{position:relative;z-index:1;width:100%}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+    backdrop-filter:blur(6px);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
+  .badge i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,90,31,.3);animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,90,31,0)}}
+  .hero h1{font-size:clamp(36px,8.4vw,68px);line-height:1.18;font-weight:900;letter-spacing:-.035em;margin:20px 0 18px}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{font-size:clamp(16px,3.6vw,20px);color:rgba(255,255,255,.86);max-width:560px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:800;
+    font-size:17px;padding:17px 28px;border-radius:14px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 30px rgba(255,90,31,.38)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(255,90,31,.48)}
+  .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28)}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:40px;max-width:520px}
+  .hero-stats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 12px;text-align:center}
+  .hero-stats strong{display:block;font-size:24px;font-weight:900;letter-spacing:-.02em}
+  .hero-stats span{font-size:12.5px;color:rgba(255,255,255,.72)}
+
+  /* PAIN */
+  .pain{background:var(--paper)}
+  .pain-grid{display:grid;grid-template-columns:1fr;gap:28px;margin-top:40px;align-items:center}
+  .pain-photo{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;box-shadow:0 20px 50px rgba(22,17,14,.18)}
+  .pain-photo img{width:100%;height:100%;object-fit:cover}
+  .pain-list{display:grid;gap:12px}
+  .pain-item{display:flex;gap:14px;align-items:flex-start;background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .pain-item .ic{flex:none;width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+  .pain-item b{display:block;font-size:16.5px}
+  .pain-item span{color:var(--muted);font-size:14.5px}
+
+  /* BENEFITS */
+  .benefits{background:var(--ink);color:#fff}
+  .benefits .lead{color:rgba(255,255,255,.65)}
+  .ben-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:40px}
+  .ben{position:relative;border-radius:var(--radius);overflow:hidden;min-height:260px;display:flex;align-items:flex-end;isolation:isolate}
+  .ben img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+  .ben:hover img{transform:scale(1.05)}
+  .ben::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 20%,rgba(0,0,0,.85) 100%)}
+  .ben-body{padding:22px}
+  .ben-num{display:inline-block;font-size:12px;font-weight:800;background:var(--accent);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  .ben h3{font-size:21px;font-weight:800;letter-spacing:-.02em}
+  .ben p{font-size:14.5px;color:rgba(255,255,255,.78);margin-top:4px}
+
+  /* INDUSTRIES */
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+  .chip{background:#fff;border:1px solid var(--line);padding:11px 18px;border-radius:999px;font-weight:600;font-size:15px}
+  .chip.more{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .marquee{margin-top:44px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .marquee-track{display:flex;gap:14px;width:max-content;animation:slide 40s linear infinite}
+  .marquee img{width:220px;height:280px;object-fit:cover;border-radius:16px;flex:none}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* STEPS */
+  .steps{background:var(--paper)}
+  .step-list{display:grid;grid-template-columns:1fr;gap:14px;margin-top:40px;counter-reset:s}
+  .step{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
+  .step::before{counter-increment:s;content:"0" counter(s);font-size:40px;font-weight:900;color:var(--accent);opacity:.9;letter-spacing:-.04em;line-height:1}
+  .step h3{font-size:19px;margin:12px 0 4px}
+  .step p{color:var(--muted);font-size:15px}
+
+  /* FORM */
+  .apply{background:linear-gradient(180deg,var(--cream),#f6ebdf)}
+  .apply-grid{display:grid;grid-template-columns:1fr;gap:32px;align-items:start}
+  .apply-side{position:relative;border-radius:var(--radius);overflow:hidden;min-height:300px;color:#fff;display:flex;align-items:flex-end}
+  .apply-side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .apply-side::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,17,14,.1),rgba(22,17,14,.88))}
+  .apply-side .in{position:relative;z-index:1;padding:26px}
+  .apply-side h3{font-size:24px;font-weight:800;line-height:1.35}
+  .apply-side ul{list-style:none;margin-top:14px;display:grid;gap:8px;font-size:15px}
+  .apply-side li::before{content:"✓";color:var(--accent-2);font-weight:900;margin-right:8px}
+  form{background:#fff;border-radius:22px;padding:28px 22px;box-shadow:0 24px 60px rgba(22,17,14,.12);border:1px solid var(--line)}
+  .form-title{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .form-sub{color:var(--muted);font-size:14px;margin:4px 0 22px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:700;font-size:14.5px;margin-bottom:7px}
+  .field label .req{color:var(--accent)}
+  .field input,.field select,.field textarea{width:100%;font:inherit;font-size:16px;padding:14px 15px;border:1.5px solid var(--line);
+    border-radius:12px;background:var(--paper);color:var(--ink);transition:border-color .15s,box-shadow .15s;appearance:none}
+  .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237d716a' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 16px center}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,90,31,.14)}
+  .field textarea{min-height:90px;resize:vertical}
+  .field .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .field.invalid input,.field.invalid select{border-color:#e03a3a}
+  .field .err{display:none;color:#e03a3a;font-size:13px;margin-top:5px}
+  .field.invalid .err{display:block}
+  .row2{display:grid;grid-template-columns:1fr;gap:0 14px}
+  .type-pills{display:flex;flex-wrap:wrap;gap:8px}
+  .type-pills input{position:absolute;opacity:0;pointer-events:none}
+  .type-pills label{margin:0;font-weight:600;font-size:14.5px;padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:var(--paper);transition:all .15s}
+  .type-pills input:checked+label{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .type-pills input:focus-visible+label{box-shadow:0 0 0 4px rgba(255,90,31,.25)}
+  #typeOther{margin-top:10px;display:none}
+  .consent{display:flex;gap:10px;align-items:flex-start;background:var(--cream);border-radius:12px;padding:14px;font-size:14px;margin:6px 0 18px}
+  .field .consent input{appearance:auto;-webkit-appearance:checkbox;width:20px;height:20px;padding:0;border:0;accent-color:var(--accent);flex:none;margin-top:2px}
+  .consent details{margin-top:6px;color:var(--muted);font-size:12.5px}
+  .consent summary{cursor:pointer;text-decoration:underline}
+  .submit{width:100%;font-size:18px;padding:18px}
+  .submit[disabled]{opacity:.6;cursor:wait}
+  .form-msg{display:none;margin-top:14px;padding:14px;border-radius:12px;font-size:14.5px}
+  .form-msg.error{display:block;background:#fdecec;color:#a52020}
+  .done{display:none;text-align:center;padding:30px 10px}
+  .done .ok{width:72px;height:72px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:36px;margin:0 auto 18px;animation:pop .4s ease-out}
+  @keyframes pop{0%{transform:scale(.4)}80%{transform:scale(1.1)}100%{transform:scale(1)}}
+  .done h3{font-size:24px;font-weight:800}
+  .done p{color:var(--muted);margin-top:8px}
+
+  /* FAQ */
+  .faq-list{margin-top:32px;display:grid;gap:10px}
+  .faq-list details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .faq-list summary{font-weight:700;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  .faq-list summary::after{content:"+";font-size:22px;line-height:1;color:var(--accent);transition:transform .2s}
+  .faq-list details[open] summary::after{transform:rotate(45deg)}
+  .faq-list details p{color:var(--muted);margin-top:10px;font-size:15px}
+
+  footer{background:var(--ink);color:rgba(255,255,255,.6);padding:40px 0 120px;font-size:13px}
+  footer .logo{display:inline-block;margin-bottom:8px}
+
+  /* STICKY CTA (mobile) */
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(251,246,239,0),var(--cream) 35%);transform:translateY(120%);transition:transform .3s}
+  .sticky.show{transform:none}
+  .sticky .btn{width:100%}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+  @media (min-width:760px){
+    section{padding:110px 0}
+    .pain-grid{grid-template-columns:1.05fr 1fr;gap:48px}
+    .ben-grid{grid-template-columns:repeat(3,1fr)}
+    .ben{min-height:380px}
+    .step-list{grid-template-columns:repeat(3,1fr)}
+    .apply-grid{grid-template-columns:.9fr 1.1fr;gap:40px}
+    .apply-side{min-height:100%;position:sticky;top:90px;height:620px}
+    form{padding:36px 34px}
+    .row2{grid-template-columns:1fr 1fr}
+    .sticky{display:none}
+    .marquee img{width:260px;height:330px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">강남<b>맛집</b></a>
+    <a class="btn-sm" href="#apply" data-cta="nav">무료 신청</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1498654896293-37aacf113fd9?fm=jpg&q=70&w=1800&auto=format&fit=crop')"></div>
+  <div class="wrap">
+    <span class="badge"><i></i>사장님 전용 · 이번 달 선착순 모집</span>
+    <h1>우리 가게,<br><em>4일 동안 무료로</em><br>알려드릴게요</h1>
+    <p>강남맛집이 사장님 가게를 직접 소개해 드립니다.<br>비용은 0원, 신청서는 1분이면 끝나요.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#apply" data-cta="hero">무료 4일 신청하기 →</a>
+      <a class="btn btn-ghost" href="#how">어떻게 진행되나요?</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>0원</strong><span>체험 비용</span></div>
+      <div><strong>4일</strong><span>무료 홍보</span></div>
+      <div><strong>1분</strong><span>신청 소요</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section class="pain">
+  <div class="wrap">
+    <span class="eyebrow reveal">사장님, 이런 고민 있으시죠?</span>
+    <h2 class="reveal">맛은 자신 있는데<br>손님이 우리 가게를 모릅니다</h2>
+    <div class="pain-grid">
+      <div class="pain-photo reveal">
+        <img src="https://images.unsplash.com/photo-1767818375700-ff0a9cab8f13?fm=jpg&q=70&w=1200&auto=format&fit=crop" alt="주방에서 요리하는 사장님" loading="lazy">
+      </div>
+      <div class="pain-list">
+        <div class="pain-item reveal"><div class="ic">📉</div><div><b>오픈 초반보다 손님이 줄었어요</b><span>입소문만으로는 한계가 느껴질 때</span></div></div>
+        <div class="pain-item reveal"><div class="ic">💸</div><div><b>광고비가 부담돼요</b><span>효과도 모르는데 돈부터 내기는 망설여질 때</span></div></div>
+        <div class="pain-item reveal"><div class="ic">⏰</div><div><b>SNS 할 시간이 없어요</b><span>장사하랴 준비하랴, 사진 올릴 틈도 없을 때</span></div></div>
+        <div class="pain-item reveal"><div class="ic">🤔</div><div><b>뭐부터 해야 할지 모르겠어요</b><span>홍보 방법은 많은데 우리 가게에 맞는 걸 모를 때</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits" id="benefit">
+  <div class="wrap">
+    <span class="eyebrow reveal">무료 4일 체험</span>
+    <h2 class="reveal">먼저 경험해 보고<br>결정하세요</h2>
+    <p class="lead reveal">돈 내기 전에 효과부터 확인하실 수 있도록, 4일 동안 무료로 가게를 알려드려요.</p>
+    <div class="ben-grid">
+      <article class="ben reveal">
+        <img src="https://images.unsplash.com/photo-1744870132190-5c02d3f8d9f9?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="정갈하게 차려진 한식 상차림" loading="lazy">
+        <div class="ben-body"><span class="ben-num">POINT 1</span><h3>강남맛집 채널에 소개</h3><p>사장님 가게의 대표 메뉴와 매력을 담아 4일 동안 소개해 드려요.</p></div>
+      </article>
+      <article class="ben reveal">
+        <img src="https://images.unsplash.com/photo-1567533708067-239a2371890b?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="테이블에서 고기를 굽는 모습" loading="lazy">
+        <div class="ben-body"><span class="ben-num">POINT 2</span><h3>비용 0원, 부담 0</h3><p>체험 기간에는 비용이 들지 않아요. 결과를 보고 판단하시면 됩니다.</p></div>
+      </article>
+      <article class="ben reveal">
+        <img src="https://images.unsplash.com/photo-1556745750-68295fefafc5?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="카운터 앞에 선 가게 사장님" loading="lazy">
+        <div class="ben-body"><span class="ben-num">POINT 3</span><h3>담당자가 직접 연락</h3><p>신청서를 확인한 담당자가 연락드려 가게에 맞게 준비해 드려요.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="industries">
+  <div class="wrap">
+    <span class="eyebrow reveal">신청 가능 업종</span>
+    <h2 class="reveal">식당이 아니어도<br>신청할 수 있어요</h2>
+    <p class="lead reveal">손님을 모으고 싶은 가게라면 업종 상관없이 신청해 주세요.</p>
+    <div class="chips reveal">
+      <span class="chip">🍚 한식</span><span class="chip">🥩 고깃집</span><span class="chip">🍣 일식</span><span class="chip">🥟 중식</span>
+      <span class="chip">🍝 양식</span><span class="chip">☕ 카페·디저트</span><span class="chip">🍺 술집·바</span><span class="chip">💇 미용·네일</span>
+      <span class="chip">💪 운동·필라테스</span><span class="chip more">+ 그 밖의 모든 업종</span>
+    </div>
+  </div>
+  <div class="marquee reveal" aria-hidden="true">
+    <div class="marquee-track" id="marquee"></div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps" id="how">
+  <div class="wrap">
+    <span class="eyebrow reveal">진행 방법</span>
+    <h2 class="reveal">신청부터 홍보까지,<br>딱 3단계</h2>
+    <div class="step-list">
+      <div class="step reveal"><h3>1분 신청서 작성</h3><p>가게 이름, 업종, 지역, 연락처만 남겨주세요.</p></div>
+      <div class="step reveal"><h3>담당자 연락</h3><p>신청 내용을 확인한 뒤 담당자가 연락드려요.</p></div>
+      <div class="step reveal"><h3>4일 무료 홍보 시작</h3><p>준비가 끝나면 4일 동안 가게를 소개해 드립니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="apply" id="apply">
+  <div class="wrap">
+    <div class="apply-grid">
+      <aside class="apply-side reveal">
+        <img src="https://images.unsplash.com/photo-1470256699805-a29e1b58598a?fm=jpg&q=70&w=1000&auto=format&fit=crop" alt="메뉴판을 든 손님" loading="lazy">
+        <div class="in">
+          <span class="eyebrow">지금 신청하면</span>
+          <h3>다음 손님은<br>우리 가게를 보고 옵니다</h3>
+          <ul><li>체험 비용 0원</li><li>신청 1분, 서류 없음</li><li>식당 외 업종도 가능</li></ul>
+        </div>
+      </aside>
+
+      <div class="reveal">
+        <form id="applyForm" novalidate>
+          <div id="formBody">
+            <div class="form-title">무료 4일 홍보 신청서</div>
+            <div class="form-sub">표시(<span style="color:var(--accent)">*</span>)된 항목만 적어주셔도 됩니다.</div>
+
+            <div class="field" data-req>
+              <label for="store">가게 이름 <span class="req">*</span></label>
+              <input id="store" name="store" type="text" placeholder="예) 강남 한우 다이닝" autocomplete="organization" maxlength="60">
+              <div class="err">가게 이름을 적어주세요.</div>
+            </div>
+
+            <div class="field" data-req id="typeField">
+              <label>업종 <span class="req">*</span></label>
+              <div class="type-pills" role="radiogroup">
+                <input type="radio" name="type" id="t1" value="한식"><label for="t1">한식</label>
+                <input type="radio" name="type" id="t2" value="고깃집"><label for="t2">고깃집</label>
+                <input type="radio" name="type" id="t3" value="일식·중식·양식"><label for="t3">일식·중식·양식</label>
+                <input type="radio" name="type" id="t4" value="카페·디저트"><label for="t4">카페·디저트</label>
+                <input type="radio" name="type" id="t5" value="술집·바"><label for="t5">술집·바</label>
+                <input type="radio" name="type" id="t6" value="미용·뷰티"><label for="t6">미용·뷰티</label>
+                <input type="radio" name="type" id="t7" value="기타"><label for="t7">기타</label>
+              </div>
+              <input id="typeOther" name="typeOther" type="text" placeholder="어떤 업종인지 적어주세요" maxlength="40">
+              <div class="err">업종을 골라주세요.</div>
+            </div>
+
+            <div class="row2">
+              <div class="field">
+                <label for="name">담당자 성함</label>
+                <input id="name" name="name" type="text" placeholder="예) 김사장" autocomplete="name" maxlength="30">
+              </div>
+              <div class="field" data-req>
+                <label for="phone">연락처 <span class="req">*</span></label>
+                <input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" maxlength="13">
+                <div class="err">연락 가능한 번호를 정확히 적어주세요.</div>
+              </div>
+            </div>
+
+            <div class="field" data-req>
+              <label for="region">가게 지역 <span class="req">*</span></label>
+              <input id="region" name="region" type="text" placeholder="예) 서울 강남구 역삼동" maxlength="60">
+              <div class="hint">지역 제한 없이 모두 신청 가능해요.</div>
+              <div class="err">가게 지역을 적어주세요.</div>
+            </div>
+
+            <div class="field">
+              <label for="link">가게 SNS·지도 링크 <span style="color:var(--muted);font-weight:500">(선택)</span></label>
+              <input id="link" name="link" type="url" inputmode="url" placeholder="인스타그램, 네이버 플레이스 등" maxlength="300">
+            </div>
+
+            <div class="field">
+              <label for="memo">하고 싶은 말 <span style="color:var(--muted);font-weight:500">(선택)</span></label>
+              <textarea id="memo" name="memo" placeholder="대표 메뉴, 연락 가능한 시간 등 편하게 적어주세요" maxlength="500"></textarea>
+            </div>
+
+            <!-- spam trap: real people never see this -->
+            <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+
+            <div class="field" data-req id="consentField" style="margin-bottom:0">
+              <div class="consent">
+                <input type="checkbox" id="agree" name="agree">
+                <div>
+                  <label for="agree" style="font-weight:700;margin:0;display:inline">[필수] 개인정보 수집·이용에 동의합니다</label>
+                  <details>
+                    <summary>내용 보기</summary>
+                    수집 항목: 가게 이름, 업종, 지역, 담당자 성함, 연락처, SNS 링크, 남긴 메시지<br>
+                    이용 목적: 무료 홍보 체험 안내 및 상담 연락<br>
+                    보유 기간: 상담 종료 후 1년 또는 삭제 요청 시 즉시 파기<br>
+                    동의를 거부할 수 있으나, 거부 시 신청이 어렵습니다.
+                  </details>
+                </div>
+              </div>
+              <div class="err" style="margin:-10px 0 14px">개인정보 수집에 동의해 주세요.</div>
+            </div>
+
+            <button class="btn btn-primary submit" type="submit" id="submitBtn">무료 4일 신청 완료하기</button>
+            <div class="form-msg" id="formMsg"></div>
+          </div>
+
+          <div class="done" id="done">
+            <div class="ok">✓</div>
+            <h3>신청이 접수됐어요!</h3>
+            <p>담당자가 확인 후 남겨주신 번호로<br>빠르게 연락드릴게요.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap">
+    <span class="eyebrow reveal">자주 묻는 질문</span>
+    <h2 class="reveal">궁금한 점이 있으신가요?</h2>
+    <div class="faq-list">
+      <details class="reveal"><summary>정말 비용이 하나도 안 드나요?</summary><p>네. 4일 체험 기간 동안은 비용이 들지 않아요. 체험 후 계속 진행할지는 사장님이 결정하시면 됩니다.</p></details>
+      <details class="reveal"><summary>식당이 아니어도 신청할 수 있나요?</summary><p>네. 카페, 술집은 물론 미용실, 네일샵, 운동 시설 등 손님을 모으는 가게라면 모두 신청할 수 있어요.</p></details>
+      <details class="reveal"><summary>서울 강남이 아니어도 되나요?</summary><p>네. 지역 제한 없이 신청을 받고 있어요. 신청서를 확인한 뒤 담당자가 안내드려요.</p></details>
+      <details class="reveal"><summary>신청하면 언제 연락이 오나요?</summary><p>신청서를 확인하는 대로 담당자가 남겨주신 번호로 연락드려요.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">강남<b>맛집</b></span>
+    <p>사장님 가게를 더 많은 손님에게 알립니다.</p>
+    <p style="margin-top:14px;font-size:11.5px;opacity:.6">Photos: Unsplash</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn btn-primary" href="#apply" data-cta="sticky">무료 4일 신청하기 →</a></div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var CFG = window.FUNNEL_CONFIG || {};
+
+  // marquee photos
+  var pics = ["1661366394743-fe30fe478ef7","1612179343574-31b219a3915c","1551632436-cbf8dd35adfa","1683225757624-86943fb48966",
+              "1507914372368-b2b085b925a1","1670819917394-03031b377bea","1526199119161-4be1e3368d52","1632558610168-8377309e34c7"];
+  var track = document.getElementById("marquee"), html = "";
+  pics.concat(pics).forEach(function(id){
+    html += '<img src="https://images.unsplash.com/photo-'+id+'?fm=jpg&q=60&w=520&h=660&auto=format&fit=crop" alt="" loading="lazy">';
+  });
+  track.innerHTML = html;
+
+  // nav + sticky CTA
+  var nav = document.getElementById("nav"), sticky = document.getElementById("sticky"), apply = document.getElementById("apply");
+  function onScroll(){
+    var y = window.scrollY;
+    nav.classList.toggle("solid", y > 40);
+    var r = apply.getBoundingClientRect();
+    var formVisible = r.top < window.innerHeight && r.bottom > 0;
+    sticky.classList.toggle("show", y > window.innerHeight * 0.6 && !formVisible);
+  }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  // reveal on scroll
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }); }, {threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+  // form
+  var form = document.getElementById("applyForm");
+  var typeOther = document.getElementById("typeOther");
+  form.querySelectorAll('input[name="type"]').forEach(function(r){
+    r.addEventListener("change", function(){ typeOther.style.display = r.value === "기타" && r.checked ? "block" : "none"; if(r.value==="기타") typeOther.focus(); });
+  });
+
+  var phone = document.getElementById("phone");
+  phone.addEventListener("input", function(){
+    var d = phone.value.replace(/\D/g,"").slice(0,11), o = d;
+    if (d.indexOf("02")===0) { o = d.length>9 ? d.replace(/^(02)(\d{4})(\d{0,4})/,"$1-$2-$3") : d.replace(/^(02)(\d{0,3})(\d{0,4})/,"$1-$2-$3"); }
+    else if (d.length>7) o = d.replace(/^(\d{3})(\d{3,4})(\d{4})$/,"$1-$2-$3").replace(/^(\d{3})(\d{4})(\d{0,4})$/,"$1-$2-$3");
+    else if (d.length>3) o = d.replace(/^(\d{3})(\d+)/,"$1-$2");
+    phone.value = o.replace(/-+$/,"");
+  });
+
+  function params(){
+    var q = new URLSearchParams(location.search);
+    return { source: q.get("utm_source") || q.get("src") || (document.referrer.indexOf("threads") > -1 ? "threads" : (document.referrer ? "referral" : "direct")),
+             campaign: q.get("utm_campaign") || "", post: q.get("utm_content") || "" };
+  }
+
+  function check(){
+    var ok = true, first = null;
+    function mark(field, bad){ field.classList.toggle("invalid", bad); if(bad){ ok=false; first = first || field; } }
+    mark(document.getElementById("store").closest(".field"), !form.store.value.trim());
+    var t = form.querySelector('input[name="type"]:checked');
+    mark(document.getElementById("typeField"), !t || (t.value==="기타" && !typeOther.value.trim()));
+    var digits = phone.value.replace(/\D/g,"");
+    mark(phone.closest(".field"), !/^0\d{8,10}$/.test(digits));
+    mark(document.getElementById("region").closest(".field"), !form.region.value.trim());
+    mark(document.getElementById("consentField"), !form.agree.checked);
+    if (first) first.scrollIntoView({behavior:"smooth", block:"center"});
+    return ok;
+  }
+  form.addEventListener("input", function(e){ var f = e.target.closest(".field"); if (f) f.classList.remove("invalid"); });
+  form.addEventListener("change", function(e){ var f = e.target.closest(".field"); if (f) f.classList.remove("invalid"); });
+
+  var msg = document.getElementById("formMsg"), btn = document.getElementById("submitBtn");
+  form.addEventListener("submit", function(e){
+    e.preventDefault(); msg.className = "form-msg";
+    if (form.website.value) return;           // bot
+    if (!check()) return;
+    var t = form.querySelector('input[name="type"]:checked').value;
+    var p = params();
+    var data = {
+      store: form.store.value.trim(),
+      type: t === "기타" ? "기타: " + typeOther.value.trim() : t,
+      name: form.name.value.trim(),
+      phone: phone.value.trim(),
+      region: form.region.value.trim(),
+      link: form.link.value.trim(),
+      memo: form.memo.value.trim(),
+      source: p.source, campaign: p.campaign, post: p.post,
+      submittedAt: new Date().toISOString(),
+      page: location.href.split("#")[0]
+    };
+    btn.disabled = true; btn.textContent = "보내는 중...";
+    if (!CFG.endpoint) {
+      console.warn("FUNNEL_CONFIG.endpoint 가 비어 있어 미리보기 모드로 동작합니다.", data);
+      return setTimeout(success, 600);
+    }
+    fetch(CFG.endpoint, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(data) })
+      .then(success)
+      .catch(function(){
+        btn.disabled = false; btn.textContent = "무료 4일 신청 완료하기";
+        msg.className = "form-msg error";
+        msg.textContent = "전송 중 문제가 생겼어요. 잠시 후 다시 눌러주세요." + (CFG.fallbackPhone ? " 급하시면 " + CFG.fallbackPhone + " 로 연락 주세요." : "");
+      });
+  });
+  function success(){
+    document.getElementById("formBody").style.display = "none";
+    document.getElementById("done").style.display = "block";
+    document.getElementById("apply").scrollIntoView({behavior:"smooth"});
+    if (typeof window.gtag === "function") window.gtag("event","generate_lead");
+  }
+})();
+</script>
+</body>
+</html>
