@@ -87,6 +87,24 @@
   .ben h3{font-size:21px;font-weight:800;letter-spacing:-.02em}
   .ben p{font-size:14.5px;color:rgba(255,255,255,.78);margin-top:4px}
 
+
+  /* STORIES */
+  .stories{background:var(--ink-2);color:#fff}
+  .stories .lead{color:rgba(255,255,255,.65)}
+  .vid-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:40px}
+  .vid{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);overflow:hidden}
+  .vid-frame{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;border:0;width:100%;padding:0;display:block}
+  .vid-frame img{width:100%;height:100%;object-fit:cover;transition:transform .4s,opacity .2s}
+  .vid-frame:hover img{transform:scale(1.03);opacity:.9}
+  .vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:14px;background:var(--accent);
+    display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  .play::after{content:"";border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff;margin-left:4px}
+  .vid-body{padding:16px 18px 18px}
+  .vid-tag{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-2);margin-bottom:4px}
+  .vid-body h3{font-size:18px;font-weight:800;letter-spacing:-.02em}
+  .more-link{display:inline-flex;margin-top:28px;color:#fff;font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
+
   /* INDUSTRIES */
   .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
   .chip{background:#fff;border:1px solid var(--line);padding:11px 18px;border-radius:999px;font-weight:600;font-size:15px}
@@ -176,6 +194,7 @@
     section{padding:110px 0}
     .pain-grid{grid-template-columns:1.05fr 1fr;gap:48px}
     .ben-grid{grid-template-columns:repeat(3,1fr)}
+    .vid-grid{grid-template-columns:repeat(2,1fr);gap:22px}
     .ben{min-height:380px}
     .step-list{grid-template-columns:repeat(3,1fr)}
     .apply-grid{grid-template-columns:.9fr 1.1fr;gap:40px}
@@ -254,6 +273,17 @@
         <div class="ben-body"><span class="ben-num">POINT 3</span><h3>담당자가 직접 연락</h3><p>신청서를 확인한 담당자가 연락드려 가게에 맞게 준비해 드려요.</p></div>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section class="stories" id="stories">
+  <div class="wrap">
+    <span class="eyebrow reveal">실제 사장님 인터뷰</span>
+    <h2 class="reveal">먼저 해보신 사장님들이<br>직접 말씀해 주셨어요</h2>
+    <p class="lead reveal">식당부터 미용실, 뷰티샵, 상담센터까지. 강남맛집과 함께한 사장님들의 이야기를 들어보세요.</p>
+    <div class="vid-grid" id="vids"></div>
+    <a class="more-link reveal" href="https://www.youtube.com/@%EA%B0%95%EB%82%A8%EB%A7%9B%EC%A7%91%EC%B2%B4%ED%97%98%EB%8B%A8" target="_blank" rel="noopener">유튜브에서 더 많은 인터뷰 보기 →</a>
   </div>
 </section>
 
@@ -429,6 +459,24 @@
     html += '<img src="https://images.unsplash.com/photo-'+id+'?fm=jpg&q=60&w=520&h=660&auto=format&fit=crop" alt="" loading="lazy">';
   });
   track.innerHTML = html;
+
+  // success-story videos (click to play)
+  var VIDS = [
+    {id:"ixcxv7O2T8w", name:"장암골", tag:"사장님 인터뷰"},
+    {id:"nlTo6mPP-vE", name:"험블맨즈헤어", tag:"헤어샵 사장님 인터뷰"},
+    {id:"uum8USBGzKw", name:"강선뷰티동안연구소", tag:"뷰티샵 사장님 인터뷰"},
+    {id:"pe6JyMXCIaI", name:"내안에 빛 심리상담센터", tag:"상담센터 원장님 인터뷰"}
+  ];
+  var vg = document.getElementById("vids");
+  vg.innerHTML = VIDS.map(function(v){
+    return '<article class="vid reveal"><button class="vid-frame" type="button" data-id="'+v.id+'" aria-label="'+v.name+' 인터뷰 영상 재생">'+
+      '<img src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="'+v.name+' 인터뷰 영상" loading="lazy"><span class="play"></span></button>'+
+      '<div class="vid-body"><span class="vid-tag">'+v.tag+'</span><h3>'+v.name+'</h3></div></article>';
+  }).join("");
+  vg.addEventListener("click", function(e){
+    var b = e.target.closest(".vid-frame"); if (!b || b.querySelector("iframe")) return;
+    b.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&playsinline=1&rel=0" title="인터뷰 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  });
 
   // nav + sticky CTA
   var nav = document.getElementById("nav"), sticky = document.getElementById("sticky"), apply = document.getElementById("apply");
