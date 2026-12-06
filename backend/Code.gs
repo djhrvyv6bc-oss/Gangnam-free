@@ -1,6 +1,7 @@
 /**
  * 무료 4일 홍보 신청서 수신기 (Google Apps Script)
- * - 구글 시트에 한 줄씩 저장 (항상)
+ * - 처음 한 번 setup 실행 → '강남맛집 무료 4일 신청서' 구글 시트가 만들어짐
+ * - 신청이 들어오면 그 시트에 한 줄씩 저장
  * - 스크립트 속성에 NOTION_TOKEN, NOTION_DB_ID 가 있으면 노션 DB에도 자동 추가
  */
 var SHEET_NAME = '신청서';
@@ -22,8 +23,16 @@ function doPost(e) {
 
 function doGet() { return out_({ok:true, service:'funnel'}); }
 
+function setup() {
+  var ss = SpreadsheetApp.create('강남맛집 무료 4일 신청서');
+  PropertiesService.getScriptProperties().setProperty('SHEET_ID', ss.getId());
+  sheet_();
+  Logger.log('시트 만들어짐: ' + ss.getUrl());
+}
+
 function sheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+  var ss = SpreadsheetApp.openById(id);
   var sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
   if (sh.getLastRow() === 0) { sh.appendRow(HEADERS); sh.setFrozenRows(1); }
   return sh;
