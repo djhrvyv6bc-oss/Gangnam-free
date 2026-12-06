@@ -10,13 +10,14 @@
 <meta property="og:image" content="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?fm=jpg&q=70&w=1200&h=630&fit=crop">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#16110e">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root{
     --ink:#16110e; --ink-2:#2a221d; --cream:#fbf6ef; --paper:#fffdf9;
-    --accent:#ff5a1f; --accent-2:#ff8a3d; --muted:#7d716a; --line:#eadfd3;
+    --accent:#ff6418; --accent-2:#ff8a3d; --muted:#7d716a; --line:#eadfd3;
     --ok:#1f9d55; --radius:18px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -34,7 +35,8 @@
   /* NAV */
   .nav{position:fixed;inset:0 0 auto 0;z-index:30;transition:background .25s,box-shadow .25s}
   .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  .logo{font-weight:900;font-size:19px;letter-spacing:-.03em;color:#fff;text-decoration:none}
+  .logo{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:19px;letter-spacing:-.03em;color:#fff;text-decoration:none}
+  .logo .mark{width:26px;height:26px;flex:none}
   .logo b{color:var(--accent)}
   .nav .btn-sm{background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px}
   .nav.solid{background:rgba(22,17,14,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
@@ -214,7 +216,7 @@
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#top">강남<b>맛집</b></a>
+    <a class="logo" href="#top"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g stroke-linejoin="round" stroke-width="6"><path d="M6 6H44V44Z" fill="#fdd5c4" stroke="#fdd5c4"/><path d="M56 6L94 44H56Z" fill="#fca88a" stroke="#fca88a"/><path d="M6 56H44V94H6Z" fill="#ff8250" stroke="#ff8250"/><path d="M56 56H94V94L75 76L56 94Z" fill="#ff6418" stroke="#ff6418"/></g></svg>강남맛집</a>
     <a class="btn-sm" href="#apply" data-cta="nav">무료 신청</a>
   </div>
 </header>
@@ -445,7 +447,7 @@
 
 <footer>
   <div class="wrap">
-    <span class="logo">강남<b>맛집</b></span>
+    <span class="logo"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g stroke-linejoin="round" stroke-width="6"><path d="M6 6H44V44Z" fill="#fdd5c4" stroke="#fdd5c4"/><path d="M56 6L94 44H56Z" fill="#fca88a" stroke="#fca88a"/><path d="M6 56H44V94H6Z" fill="#ff8250" stroke="#ff8250"/><path d="M56 56H94V94L75 76L56 94Z" fill="#ff6418" stroke="#ff6418"/></g></svg>강남맛집</span>
     <p>사장님 가게를 더 많은 손님에게 알립니다.</p>
     <p style="margin-top:10px"><a href="https://xn--939au0g4vj8sq.net/" target="_blank" rel="noopener">강남맛집 홈페이지</a> · <a href="http://pf.kakao.com/_Bxexejs" target="_blank" rel="noopener">카카오톡 문의</a></p>
     <p style="margin-top:14px;font-size:11.5px;opacity:.6">Photos: Unsplash</p>
