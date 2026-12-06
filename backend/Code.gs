@@ -5,7 +5,7 @@
  * - 스크립트 속성에 NOTION_TOKEN, NOTION_DB_ID 가 있으면 노션 DB에도 자동 추가
  */
 var SHEET_NAME = '신청서';
-var HEADERS = ['접수시각','가게 이름','업종','담당자','연락처','지역','링크','메모','유입경로','캠페인','게시글','노션 저장'];
+var HEADERS = ['접수시각','가게 이름','업종','담당자','연락처','지역','링크','메모','유입경로','캠페인','게시글','노션 저장','상태','상담 메모','최근 연락일'];
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -16,7 +16,7 @@ function doPost(e) {
     var notion = '';
     try { notion = sendToNotion_(d); } catch (err) { notion = '실패: ' + err; }
     sheet_().appendRow([new Date(), d.store, d.type, d.name, "'" + d.phone, d.region, d.link, d.memo,
-                        d.source, d.campaign, d.post, notion]);
+                        d.source, d.campaign, d.post, notion, '신규']);
     return out_({ok:true});
   } finally { lock.releaseLock(); }
 }
